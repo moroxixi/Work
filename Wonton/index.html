@@ -159,6 +159,9 @@
         "Baso": 5000, "Pilus": 1000, "Balungan": 2000, "MieKuahSapi": 20000
     };
 
+
+    const MODAL_DEFAULT = '200000';
+
     window.onload = () => {
         const b = document.getElementById('inputs_berangkat');
         const p = document.getElementById('inputs_pulang');
@@ -168,6 +171,8 @@
         });
         // Pasang formatter ke field dinamis (idempoten; statis dipasang sekali di bawah)
         document.querySelectorAll('#mainArea .input-angka').forEach(el => attach(el));
+            // Default Uang Modal
+        setValue(document.getElementById('uModal'), MODAL_DEFAULT);
     };
 
     let globalPayload = {};
@@ -390,7 +395,7 @@
         draftInputs().forEach(inp => {
             if (inp.type === 'file') { inp.value = ''; return; } // visual saja
             if (inp.readOnly) return; // field kalkulasi otomatis → biarkan
-            if (inp.classList.contains('input-angka')) { setValue(inp, ''); return; } // lewat setValue (hasilnya tetap kosong)
+	    if (inp.classList.contains('input-angka')) { setValue(inp, inp.id === 'uModal' ? MODAL_DEFAULT : ''); return; }
             inp.value = '';
         });
         try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) { /* noop */ }
