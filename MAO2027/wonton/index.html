@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Setoran Wonton</title>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--isi:#0e0e10;--garis:#26262b;--redup:#a1a1aa;--aksen:#ffb000}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:#000;color:#f4f4f5;font-family:'Outfit',system-ui,sans-serif}
+.container{max-width:450px;margin:auto}
+h2{margin:0;font-size:1.5rem}
+.header-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.section-title{display:block;margin:18px 0 8px;color:var(--aksen);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid>div{min-width:0}
+.form-group{margin-bottom:8px}
+label{display:block;margin-bottom:4px;color:var(--redup);font-size:.82rem}
+input{width:100%;min-height:46px;padding:10px 12px;font:600 16px 'Outfit',system-ui,sans-serif;color:#f4f4f5;background:var(--isi);border:1px solid var(--garis);border-radius:10px}
+input:focus{outline:2px solid var(--aksen);border-color:transparent}
+button{width:100%;min-height:52px;margin-top:10px;border:0;border-radius:12px;font:700 15px 'Outfit',system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.45}
+.btn-reset-sm{width:auto;min-height:36px;margin:0;padding:6px 12px;background:var(--isi);color:var(--redup);border:1px solid var(--garis)}
+.btn-calc{background:var(--aksen);color:#000}
+.btn-submit{display:none;background:#f4f4f5;color:#000}
+.btn-ss{display:none;background:var(--isi);color:#f4f4f5;border:1px solid var(--garis)}
+#reportModal{display:none;margin-top:18px}
+#captureArea{padding:14px;background:#000;border:1px solid var(--garis);border-radius:12px}
+h3{margin:0 0 6px}
+.table-scroll-wrapper{overflow-x:auto;margin:12px 0}
+.report-table{width:100%;border-collapse:collapse;font-size:.82rem;table-layout:fixed}
+.report-table th,.report-table td{padding:7px 4px;border-bottom:1px solid var(--garis);text-align:left;overflow-wrap:break-word}
+.report-table th{color:var(--redup)}
+.total-highlight{color:var(--aksen);font-weight:700;font-size:1.15rem}
+.rincian-row{display:flex;justify-content:space-between;padding:5px 0}
+.rincian-row.tambah span:last-child{color:#4ade80}
+.rincian-row.kurang span:last-child{color:#f87171}
+.rincian-divider{border-top:1px solid var(--garis);margin:6px 0}
+.status-pas{color:#4ade80;font-weight:700}
+.status-kurang{color:#f87171;font-weight:700}
+.status-lebih{color:var(--aksen);font-weight:700}
+#status{text-align:center}
+</style>
+</head>
+<body>
+
+<div class="container" id="mainArea">
+    <!-- Header row: judul (kiri) + tombol Reset kecil (kanan) sejajar baris, di DALAM container yang sama -->
+    <div class="header-row">
+        <h2>MAO WONTON</h2>
+        <button type="button" class="btn-reset-sm" id="btnReset" onclick="resetFormDraft()">RESET</button>
+    </div>
+
+    <div class="form-group">
+        <label>Cabang :</label>
+        <input type="text" id="cabang" placeholder="Nama Cabang...">
+    </div>
+
+    <div class="grid">
+        <div>
+            <span class="section-title">Berangkat</span>
+            <div id="inputs_berangkat"></div>
+        </div>
+        <div>
+            <span class="section-title">Pulang</span>
+            <div id="inputs_pulang"></div>
+        </div>
+    </div>
+
+    <span class="section-title">Keuangan</span>
+    <div class="grid">
+        <div class="form-group"><label>QRIS</label><input type="text" inputmode="numeric" autocomplete="off" class="input-angka" id="qris" placeholder="0"></div>
+        <div class="form-group"><label>Gofood</label><input type="text" inputmode="numeric" autocomplete="off" class="input-angka" id="gofood" placeholder="0"></div>
+        <div class="form-group"><label>Gaji</label><input type="text" inputmode="numeric" autocomplete="off" class="input-angka" id="gaji" placeholder="0"></div>
+        <div class="form-group"><label>Pengeluaran</label><input type="text" inputmode="numeric" autocomplete="off" class="input-angka" id="pengeluaran" placeholder="0"></div>
+        <div class="form-group"><label>Uang Jajan</label><input type="text" inputmode="numeric" autocomplete="off" class="input-angka" id="uangJajan" placeholder="0"></div>
+        <div class="form-group"><label>Dimakan</label><input type="text" inputmode="numeric" autocomplete="off" class="input-angka" id="dimakan" placeholder="0"></div>
+        <div class="form-group"><label>Uang Modal</label><input type="text" inputmode="numeric" autocomplete="off" class="input-angka" id="uModal" placeholder="0"></div>
+        <div class="form-group"><label>Uang Tunai</label><input type="text" inputmode="numeric" autocomplete="off" class="input-angka" id="uTunai" placeholder="0"></div>
+    </div>
+
+    <button class="btn-calc" onclick="hitungReport()">1. CEK HASIL PENJUALAN</button>
+
+    <div id="reportModal">
+        <div id="captureArea">
+            <h3 style="text-align:center; color: #ffb000;">LAPORAN WONTON v.3</h3>
+            <p id="rep_info" style="font-size:0.8em; text-align:center;"></p>
+            <div class="table-scroll-wrapper" id="tableWrapper">
+                <table class="report-table">
+                    <colgroup>
+                        <col style="width:40%">
+                        <col style="width:13%">
+                        <col style="width:13%">
+                        <col style="width:34%">
+                    </colgroup>
+                    <thead>
+                        <tr><th>Item</th><th>Sisa</th><th>Laku</th><th>Subtotal</th></tr>
+                    </thead>
+                    <tbody id="reportContent"></tbody>
+                </table>
+            </div>
+            <div class="total-highlight" style="margin-bottom:12px;">Omset: <span id="rep_kotor"></span></div>
+
+            <div class="rincian-box">
+                <div class="rincian-row tambah"><span>+ Uang Modal</span><span id="rep_modal"></span></div>
+                <div class="rincian-row kurang"><span>- QRIS</span><span id="rep_qris"></span></div>
+                <div class="rincian-row kurang"><span>- Gofood</span><span id="rep_gofood"></span></div>
+                <div class="rincian-row kurang"><span>- Gaji</span><span id="rep_gaji"></span></div>
+                <div class="rincian-row kurang"><span>- Pengeluaran</span><span id="rep_pengeluaran"></span></div>
+                <div class="rincian-row kurang"><span>- Uang Jajan</span><span id="rep_uangJajan"></span></div>
+                <div class="rincian-row kurang"><span>- Dimakan</span><span id="rep_dimakan"></span></div>
+                <div class="rincian-divider"></div>
+                <div class="rincian-row"><strong>Wajib Setor</strong><strong id="rep_bersih"></strong></div>
+                <div class="rincian-row"><span>Uang Tunai</span><span id="rep_tunai"></span></div>
+                <div id="selisih_box" style="font-size: 1.1em; margin-top: 5px; padding: 5px; border-radius: 4px;">
+                    <span id="rep_status"></span>
+                </div>
+            </div>
+        </div>
+        <button class="btn-submit" id="btnKirim" onclick="kirimLaporan()">2. KIRIM KE DATABASE</button>
+        <button class="btn-ss" id="btnSS" onclick="ambilScreenshot()">3. AMBIL SCREENSHOT</button>
+    </div>
+    <p id="status"></p>
+</div>
+
+<script src="format-angka.js"></script>
+<script src="../config/wonton/config.js"></script>
+<script>
+
+    const items = ["Wonton", "WontonLebih", "Mie", "Creamy", "Cirawang", "Baso", "Pilus", "Balungan", "MieKuahSapi"];
+
+    const daftarHarga = {
+        "Wonton": 12000, "WontonLebih": 3000, "Mie": 10000, "Creamy": 5000, "Cirawang": 2000,
+        "Baso": 5000, "Pilus": 1000, "Balungan": 2000, "MieKuahSapi": 20000
+    };
+
+
+    const MODAL_DEFAULT = '200000';
+
+    window.onload = () => {
+        const b = document.getElementById('inputs_berangkat');
+        const p = document.getElementById('inputs_pulang');
+        items.forEach(item => {
+            b.innerHTML += `<div class="form-group"><label>${item}</label><input type="text" inputmode="numeric" autocomplete="off" class="input-angka" id="b_${item}" placeholder="0"></div>`;
+            p.innerHTML += `<div class="form-group"><label>${item}</label><input type="text" inputmode="numeric" autocomplete="off" class="input-angka" id="p_${item}" placeholder="0"></div>`;
+        });
+        // Pasang formatter ke field dinamis (idempoten; statis dipasang sekali di bawah)
+        document.querySelectorAll('#mainArea .input-angka').forEach(el => attach(el));
+            // Default Uang Modal
+        setValue(document.getElementById('uModal'), MODAL_DEFAULT);
+    };
+
+    let globalPayload = {};
+
+    // Pasang formatter ribuan (1.000) ke semua field angka statis;
+    // field dinamis b_*/p_* dipasang di window.onload sesudah di-render.
+    document.querySelectorAll('#mainArea .input-angka').forEach(el => attach(el));
+
+    function hitungReport() {
+        let totalKotor = 0;
+        let htmlContent = "";
+        let detailData = {};
+
+        items.forEach(item => {
+            let berangkat = getValue(document.getElementById(`b_${item}`));
+            let pulang = getValue(document.getElementById(`p_${item}`)); // Sisa
+            let laku = berangkat - pulang;
+            if (laku < 0) laku = 0;
+
+            let harga = daftarHarga[item] || 0;
+            let subtotal = laku * harga;
+            totalKotor += subtotal;
+
+            if (berangkat > 0) {
+                htmlContent += `<tr><td>${item}</td><td>${pulang}</td><td>${laku}</td><td>Rp ${subtotal.toLocaleString()}</td></tr>`;
+            }
+
+            // Samakan pola key dengan Tempura: laku (w_) dan sisa (sw_)
+            let keyLaku = `w_${item.toLowerCase().replace(/\s/g, '')}`;
+            detailData[`b_${item.toLowerCase()}`] = berangkat;
+            let keySisa = `sw_${item.toLowerCase().replace(/\s/g, '')}`;
+            detailData[keyLaku] = laku;
+            detailData[keySisa] = pulang;
+        });
+
+        const qris = getValue(document.getElementById('qris'));
+        const gofood = getValue(document.getElementById('gofood'));
+        const gaji = getValue(document.getElementById('gaji'));
+        const pengeluaran = getValue(document.getElementById('pengeluaran'));
+        const dimakan = getValue(document.getElementById('dimakan'));
+        const uangJajan = getValue(document.getElementById('uangJajan'));
+        const tunaiModal = getValue(document.getElementById('uModal'));
+        const tunaiFisik = getValue(document.getElementById('uTunai'));
+
+        // Formula tetap seperti versi Wonton sebelumnya (tidak diubah)
+        const totalPotongan = qris + gofood + gaji + pengeluaran + dimakan + uangJajan;
+        const wajibSetor = totalKotor - totalPotongan + tunaiModal;
+        const omsetKotor = totalKotor - dimakan;
+
+        const selisih = tunaiFisik - wajibSetor;
+        let statusText = (selisih === 0) ? "PAS" : (selisih > 0) ? "LEBIH Rp " + selisih.toLocaleString() : "KURANG Rp " + Math.abs(selisih).toLocaleString();
+        let statusClass = (selisih === 0) ? "status-pas" : (selisih > 0) ? "status-lebih" : "status-kurang";
+
+        document.getElementById('reportContent').innerHTML = htmlContent;
+        document.getElementById('rep_kotor').innerText = "Rp " + omsetKotor.toLocaleString();
+        document.getElementById('rep_modal').innerText = "Rp " + tunaiModal.toLocaleString();
+        document.getElementById('rep_qris').innerText = "Rp " + qris.toLocaleString();
+        document.getElementById('rep_gofood').innerText = "Rp " + gofood.toLocaleString();
+        document.getElementById('rep_gaji').innerText = "Rp " + gaji.toLocaleString();
+        document.getElementById('rep_pengeluaran').innerText = "Rp " + pengeluaran.toLocaleString();
+        document.getElementById('rep_uangJajan').innerText = "Rp " + uangJajan.toLocaleString();
+        document.getElementById('rep_dimakan').innerText = "Rp " + dimakan.toLocaleString();
+        document.getElementById('rep_bersih').innerText = "Rp " + wajibSetor.toLocaleString();
+        document.getElementById('rep_tunai').innerText = "Rp " + tunaiFisik.toLocaleString();
+
+        const statusEl = document.getElementById('rep_status');
+        statusEl.innerText = statusText;
+        statusEl.className = statusClass;
+
+        document.getElementById('rep_info').innerText = `Cabang: ${document.getElementById('cabang').value} | ${new Date().toLocaleString('id-ID')}`;
+        document.getElementById('reportModal').style.display = 'block';
+        document.getElementById('btnKirim').style.display = 'block';
+        document.getElementById('btnSS').style.display = 'block';
+
+        // Detect table overflow and toggle scroll indicator
+        requestAnimationFrame(() => {
+            const tw = document.getElementById('tableWrapper');
+            if (tw.scrollWidth > tw.clientWidth) {
+                tw.classList.remove('no-overflow');
+            } else {
+                tw.classList.add('no-overflow');
+            }
+        });
+
+        // Payload lengkap untuk audit, samakan pola dengan Tempura
+        globalPayload = {
+            cabang: document.getElementById('cabang').value,
+            tipe: "Wonton",
+            omsetWonton: omsetKotor,
+            uTunai: tunaiFisik,
+            qris: qris, gofood: gofood, gaji: gaji,
+            pengeluaran: pengeluaran, dimakan: dimakan,
+            uangJajan: uangJajan, uModal: tunaiModal,
+            wajibSetor: wajibSetor, selisih: selisih, status: statusText,
+            ...detailData
+        };
+    }
+
+    let sedangMengirim = false; // guard tambahan, jaga-jaga
+
+    function kirimLaporan() {
+        if (sedangMengirim) return; // sudah dalam proses kirim, abaikan tap tambahan
+        sedangMengirim = true;
+    
+        const btnKirim = document.getElementById('btnKirim');
+        const status = document.getElementById('status');
+    
+        btnKirim.disabled = true;
+        btnKirim.style.backgroundColor = "#95a5a6";
+        status.innerText = "Tunggu, jangan tutup halaman ini. Data sedang di simpan...";
+    
+        fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(globalPayload) })
+        .then(r => r.json())
+        .then(res => {
+            if (!res.ok) throw new Error(res.error);
+            alert("✅ DATA BERHASIL TERSIMPAN!");
+            status.innerText = "Oke. Data sudah tersimpan di DB.";
+            // tetap disabled permanen -> mencegah kirim laporan yang sama 2x
+        })
+        .catch(err => {
+            alert("❌ GAGAL KIRIM.");
+            status.innerText = "Gagal kirim ke database.";
+            btnKirim.disabled = false;
+            btnKirim.style.backgroundColor = "";
+            sedangMengirim = false;
+        });
+    }
+
+    function ambilScreenshot() {
+        html2canvas(document.getElementById('captureArea')).then(canvas => {
+            const link = document.createElement('a');
+            link.download = `WONTON_${document.getElementById('cabang').value}_${new Date().getTime()}.png`;
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    }
+
+    // Input berubah setelah dicek: wajib cek ulang supaya data lama tidak terkirim
+    document.getElementById('mainArea').addEventListener('input', () => {
+        document.getElementById('btnKirim').style.display = 'none';
+        document.getElementById('btnSS').style.display = 'none';
+        document.getElementById('reportModal').style.display = 'none';
+    });
+
+    // === Enter key navigation for berangkat/pulang fields ===
+    document.addEventListener('keydown', function(e) {
+        if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+        var id = e.target.id;
+        // berangkat field: b_${item}
+        if (id.startsWith('b_')) {
+            var item = id.substring(2);
+            var pulangEl = document.getElementById('p_' + item);
+            if (pulangEl) {
+                e.preventDefault();
+                pulangEl.focus();
+            }
+            return;
+        }
+        // pulang field: p_${item}
+        if (id.startsWith('p_')) {
+            e.preventDefault();
+            var item = id.substring(2);
+            var idx = items.indexOf(item);
+            if (idx >= 0 && idx < items.length - 1) {
+                // focus next item's berangkat
+                document.getElementById('b_' + items[idx + 1]).focus();
+            } else {
+                // last item pulang → blur
+                e.target.blur();
+            }
+            return;
+        }
+    });
+
+    // === DRAFT PERSISTENCE (sessionStorage) + TOMBOL RESET ===
+    // (Penambahan murni client-side — logic submit/fetch ke backend TIDAK berubah.)
+    // - Auto-save : tiap event input/change di semua field user → sessionStorage.
+    // - Auto-restore: event 'load', SETELAH window.onload me-render input
+    //   berangkat/pulang dinamis (id deterministik b_<item> / p_<item>).
+    // - Struktur "baris dinamis" di halaman ini BUKAN repeatable rows (tak ada
+    //   tombol tambah baris; id lahir dari array `items`) → serialisasi cukup
+    //   flat key-value {idInput: value}.
+    // - Dikecualikan dari save/restore: type=file (tak bisa direstore),
+    //   readOnly/disabled (kalkulasi otomatis), elemen display-only (report,
+    //   rep_*, status — bukan <input>, otomatis ikut terkecuali).
+    const DRAFT_KEY = 'wonton_form_draft';
+
+    const draftInputs = () => Array.from(document.querySelectorAll('#mainArea input'));
+
+    const isDraftInput = inp => !!inp.id && inp.type !== 'file' && !inp.readOnly && !inp.disabled;
+
+    function saveDraft() {
+        try {
+            const draft = {};
+            draftInputs().forEach(inp => { if (isDraftInput(inp)) draft[inp.id] = inp.value; });
+            sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+        } catch (e) { /* storage penuh/blokir → draft tidak kritis */ }
+    }
+
+    function restoreDraft() {
+        let raw;
+        try { raw = sessionStorage.getItem(DRAFT_KEY); } catch (e) { return; }
+        if (!raw) return; // tidak ada draft → default halaman dipertahankan
+        let draft;
+        try { draft = JSON.parse(raw); } catch (e) { return; }
+        if (!draft || typeof draft !== 'object') return;
+        draftInputs().forEach(inp => {
+            // Field tanpa entri draft (belum pernah diisi) TIDAK disentuh —
+            // value default/generate-otomatis halaman tetap.
+            if (isDraftInput(inp) && Object.prototype.hasOwnProperty.call(draft, inp.id)) {
+                // Field terformat: draft lama ("10000") & baru ("10.000") sama-sama
+                // di-normalisasi lalu di-format ulang lewat setValue.
+                if (inp.classList.contains('input-angka')) setValue(inp, draft[inp.id]);
+                else inp.value = draft[inp.id];
+            }
+        });
+    }
+
+    // Urutan penting: generator input dinamis memakai window.onload yang sudah
+    // terdaftar lebih dulu di skrip ini → listener 'load' ini jalan SESUDAH-nya.
+    window.addEventListener('load', restoreDraft);
+
+    // Auto-save tiap perubahan (input/change meng-bubble ke document,
+    // termasuk input dinamis yang dibuat belakangan)
+    document.addEventListener('input', saveDraft);
+    document.addEventListener('change', saveDraft);
+
+    function resetFormDraft() {
+        if (!confirm('Kosongkan semua isian form?')) return;
+        draftInputs().forEach(inp => {
+            if (inp.type === 'file') { inp.value = ''; return; } // visual saja
+            if (inp.readOnly) return; // field kalkulasi otomatis → biarkan
+	    if (inp.classList.contains('input-angka')) { setValue(inp, inp.id === 'uModal' ? MODAL_DEFAULT : ''); return; }
+            inp.value = '';
+        });
+        try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) { /* noop */ }
+        // Area report = display-only → kembalikan ke kondisi default (tersembunyi)
+        document.getElementById('reportModal').style.display = '';
+        document.getElementById('btnKirim').style.display = '';
+        document.getElementById('btnSS').style.display = '';
+        document.getElementById('status').innerText = '';
+    }
+</script>
+</body>
+</html>
