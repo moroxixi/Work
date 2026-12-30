@@ -29,6 +29,14 @@
   button.tambah{min-height:44px;background:transparent;color:var(--aksen);border:1px dashed var(--garis);margin-bottom:6px}
   input.kosong{border-color:#ff5d5d}
   .salah{color:#ff7b7b}
+  #kartu{margin-top:16px;padding:16px;background:#000;border:1px solid var(--garis);border-radius:12px}
+  #kartu h2{margin:0;text-align:center;color:var(--aksen);font-size:1.15rem}
+  #kWaktu,#kKet{color:var(--redup);font-size:.85rem}
+  #kWaktu{text-align:center;margin:4px 0 12px}
+  #kartu .total{border-top:1px solid var(--garis);margin-top:8px;padding-top:10px}
+  #simpan,#foto,#baru{margin-top:10px}
+  #baru{background:var(--isi);color:var(--teks);border:1px solid var(--garis)}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -42,7 +50,7 @@
   <input class="angka" id="modal" inputmode="numeric" value="200.000">
   <p class="hint">Uang modal ikut disetor. Pastikan sudah termasuk di Uang Tunai.</p>
 
-  <label for="tunai">Uang tunai yang disetor (termasuk modal)</label>
+  <label for="tunai">Uang tunai sebelum bonus diambil (termasuk modal)</label>
   <input class="angka" id="tunai" inputmode="numeric" placeholder="0">
   <label for="qris">QRIS</label>
   <input class="angka" id="qris" inputmode="numeric" placeholder="0">
@@ -63,9 +71,28 @@
     <div class="baris total"><span>Omset</span><span id="vOmset">Rp 0</span></div>
   </div>
 
-  <button id="kirim">Kirim setoran</button>
+  <button id="kirim">1. Cek setoran</button>
+  <div id="laporan" hidden>
+    <div id="kartu">
+      <h2>SETORAN MIE TIME</h2>
+      <p id="kWaktu"></p>
+      <div class="baris"><span>Uang modal</span><span id="kModal"></span></div>
+      <div class="baris"><span>Tunai sebelum bonus</span><span id="kTunai"></span></div>
+      <div class="baris"><span>Bonus</span><span id="kBonus"></span></div>
+      <div class="baris"><span>QRIS</span><span id="kQris"></span></div>
+      <div class="baris"><span>Gaji</span><span id="kGaji"></span></div>
+      <div class="baris"><span>Pengeluaran</span><span id="kKeluar"></span></div>
+      <div id="kKet"></div>
+      <div class="baris total"><span>Omset</span><span id="kOmset"></span></div>
+      <div class="baris total"><span>Uang disetor</span><span id="kSetor"></span></div>
+    </div>
+    <button id="simpan">2. Kirim setoran</button>
+    <button id="foto" hidden>3. Ambil gambar bukti</button>
+    <button id="baru" hidden>Setoran baru</button>
+  </div>
   <p id="status"></p>
 </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="../config/config.js"></script>
 <script>
   const $ = id => document.getElementById(id);
@@ -79,11 +106,13 @@
   const jumlah = sel => semua(sel).reduce((t, el) => t + angka(el), 0);
   // 2jt = 10rb, lalu naik 5rb tiap kelipatan 500rb
   const bonusPerOrang = omset => omset < 2000000 ? 0 : 10000 + Math.floor((omset - 2000000) / 500000) * 5000;
-  const omsetSekarang = () => nilai('tunai') + nilai('qris') + nilai('gaji') + nilai('bonus') + jumlah('.keluar') - nilai('modal');
+  const omsetSekarang = () => nilai('tunai') + nilai('qris') + nilai('gaji') + jumlah('.keluar') - nilai('modal');
 
+  let data = null;
   function hitung() {
+    $('laporan').hidden = true;
     const omset = omsetSekarang(), per = bonusPerOrang(omset);
-    $('vSetor').textContent = rp(nilai('tunai'));
+    $('vSetor').textContent = rp(nilai('tunai') - nilai('bonus'));
     $('vOmset').textContent = rp(omset);
     $('vKeluar').textContent = rp(jumlah('.keluar'));
     $('hintBonus').textContent = 'Bonus hari ini: ' + rp(per) + ' per orang.' + (per ? ' 2 orang = ' + rp(per * 2) + ', 3 orang = ' + rp(per * 3) + '.' : '');
@@ -120,10 +149,6 @@
   reset();
 
   $('kirim').onclick = () => {
-    if (typeof SCRIPT_URL === 'undefined') {
-      $('status').textContent = 'config.js belum terbaca.';
-      return;
-    }
     // wajib: semua angka dan tanggal; keterangan wajib kalau pengeluaran lebih dari 0
     const wajib = [$('tanggal'), ...semua('.angka'), ...semua('.ket').filter(el => angka(el.previousElementSibling) > 0)];
     semua('input').forEach(el => el.classList.remove('kosong'));
@@ -134,21 +159,74 @@
       $('status').textContent = 'Masih ada kolom kosong. Kalau tidak ada, tulis 0.';
       return;
     }
-    $('kirim').disabled = true;
-    $('status').textContent = 'Mengirim...';
     const ket = semua('.keluar').filter(el => angka(el) > 0)
       .map(el => el.nextElementSibling.value.trim() + ' ' + el.value).join(', ');
-    const data = {tanggal: $('tanggal').value, ket, pengeluaran: jumlah('.keluar')};
+    data = {tanggal: $('tanggal').value, ket, pengeluaran: jumlah('.keluar')};
     ['tunai','qris','gaji','bonus','modal'].forEach(k => data[k] = nilai(k));
+
+    const tgl = new Date(data.tanggal + 'T00:00').toLocaleDateString('id-ID', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+    $('kWaktu').textContent = tgl;
+    $('kModal').textContent = rp(data.modal);
+    $('kTunai').textContent = rp(data.tunai);
+    $('kBonus').textContent = rp(data.bonus);
+    $('kQris').textContent = rp(data.qris);
+    $('kGaji').textContent = rp(data.gaji);
+    $('kKeluar').textContent = rp(data.pengeluaran);
+    $('kKet').textContent = ket;
+    $('kOmset').textContent = rp(omsetSekarang());
+    data.tunai -= data.bonus; // yang dicatat = uang yang benar-benar disetor
+    $('kSetor').textContent = rp(data.tunai);
+    $('status').textContent = 'Cek angkanya, lalu kirim.';
+    $('laporan').hidden = false;
+  };
+
+  const kunci = ya => semua('input, .hapus, .tambah, #kirim').forEach(el => el.disabled = ya);
+
+  $('simpan').onclick = () => {
+    if (typeof SCRIPT_URL === 'undefined') {
+      $('status').textContent = 'config.js belum terbaca.';
+      return;
+    }
+    $('simpan').disabled = true;
+    kunci(true);
+    $('status').textContent = 'Mengirim, jangan tutup halaman...';
     fetch(SCRIPT_URL, {method: 'POST', body: JSON.stringify(data)})
       .then(r => r.json())
       .then(res => {
         if (!res.ok) throw new Error(res.error);
-        reset();
-        $('status').textContent = 'Tersimpan. Omset ' + rp(res.omset);
+        $('kWaktu').textContent += ' · terkirim ' + new Date().toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'});
+        $('simpan').hidden = true;
+        $('foto').hidden = $('baru').hidden = false;
+        $('status').textContent = 'Tersimpan. Ambil gambar bukti lalu kirim ke grup WA.';
       })
-      .catch(e => $('status').textContent = 'Gagal terkirim: ' + e.message + '. Cek sheet dulu sebelum kirim ulang.')
-      .finally(() => $('kirim').disabled = false);
+      .catch(e => {
+        kunci(false);
+        $('simpan').disabled = false;
+        $('status').textContent = 'Gagal terkirim: ' + e.message + '. Cek sheet dulu sebelum kirim ulang.';
+      });
+  };
+
+  $('foto').onclick = () => {
+    if (typeof html2canvas === 'undefined') {
+      $('status').textContent = 'Pembuat gambar belum termuat. Screenshot manual saja kartunya.';
+      return;
+    }
+    html2canvas($('kartu'), {backgroundColor: '#000', scale: 2}).then(canvas => {
+      const link = document.createElement('a');
+      link.download = 'SETORAN_MIETIME_' + data.tanggal + '.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    });
+  };
+
+  $('baru').onclick = () => {
+    kunci(false);
+    $('simpan').disabled = false;
+    $('simpan').hidden = false;
+    $('foto').hidden = $('baru').hidden = true;
+    $('tanggal').value = hariIni();
+    reset();
+    $('status').textContent = '';
   };
 </script>
 </body>
