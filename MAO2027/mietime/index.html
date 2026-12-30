@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Setoran Mie Time</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:dark;--bg:#000;--isi:#0e0e10;--garis:#26262b;--teks:#f4f4f5;--redup:#a1a1aa;--aksen:#ffb000}
+  body{margin:0;padding:18px 14px 32px;background:var(--bg);color:var(--teks);font:16px 'Outfit',system-ui,sans-serif}
+  main{max-width:420px;margin:auto}
+  h1{margin:0 0 18px;font-size:1.6rem}
+  label{display:block;margin:14px 0 6px;color:var(--redup);font-size:.9rem}
+  input{box-sizing:border-box;width:100%;min-height:50px;padding:10px 14px;font:600 18px 'Outfit',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--teks);background:var(--isi);border:1px solid var(--garis);border-radius:12px}
+  input:focus{outline:2px solid var(--aksen);border-color:transparent}
+  #tunai{font-size:26px;min-height:62px;border-color:var(--aksen)}
+  .hint{margin:8px 0 0;color:var(--aksen);font-size:.85rem}
+  .hasil{margin:22px 0 16px;padding:14px 0;border-block:1px solid var(--garis)}
+  .baris{display:flex;justify-content:space-between;padding:4px 0;font-variant-numeric:tabular-nums}
+  .total{font-weight:700;font-size:1.25rem}
+  #vOmset{color:var(--aksen)}
+  button{width:100%;min-height:54px;border:0;border-radius:12px;background:var(--aksen);color:#000;font:700 17px 'Outfit',system-ui,sans-serif}
+  button:disabled{opacity:.45}
+  #status{text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <h1>Setoran Mie Time</h1>
+
+  <label for="tanggal">Tanggal</label>
+  <input type="date" id="tanggal">
+
+  <label for="modal">Uang modal</label>
+  <input class="angka" id="modal" inputmode="numeric" value="200.000">
+  <p class="hint">Uang modal ikut disetor. Pastikan sudah termasuk di Uang Tunai.</p>
+
+  <label for="tunai">Uang tunai yang disetor (termasuk modal)</label>
+  <input class="angka" id="tunai" inputmode="numeric" placeholder="0">
+  <label for="qris">QRIS</label>
+  <input class="angka" id="qris" inputmode="numeric" placeholder="0">
+  <label for="gaji">Gaji</label>
+  <input class="angka" id="gaji" inputmode="numeric" placeholder="0">
+  <label for="bonus">Bonus</label>
+  <input class="angka" id="bonus" inputmode="numeric" placeholder="0">
+  <label for="pengeluaran">Pengeluaran</label>
+  <input class="angka" id="pengeluaran" inputmode="numeric" placeholder="0">
+  <label for="ket">Keterangan pengeluaran</label>
+  <input id="ket" placeholder="Contoh: minyak 39.000, gula 5.000">
+
+  <div class="hasil">
+    <div class="baris total"><span>Uang disetor</span><span id="vSetor">Rp 0</span></div>
+    <div class="baris total"><span>Omset</span><span id="vOmset">Rp 0</span></div>
+  </div>
+
+  <button id="kirim">Kirim setoran</button>
+  <p id="status"></p>
+</main>
+<script src="../config/mietime/config.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const nilai = id => Number($(id).value.replace(/\D/g, ''));
+  const rp = n => 'Rp ' + n.toLocaleString('id-ID');
+  const hariIni = () => new Date().toLocaleDateString('en-CA');
+  $('tanggal').value = hariIni();
+
+  function hitung() {
+    $('vSetor').textContent = rp(nilai('tunai'));
+    $('vOmset').textContent = rp(nilai('tunai') + nilai('bonus') + nilai('gaji') + nilai('pengeluaran') + nilai('qris') - nilai('modal'));
+  }
+  document.querySelectorAll('.angka').forEach(el => el.addEventListener('input', () => {
+    const d = el.value.replace(/\D/g, '');
+    el.value = d ? Number(d).toLocaleString('id-ID') : '';
+    hitung();
+  }));
+
+  $('kirim').onclick = () => {
+    if (typeof SCRIPT_URL === 'undefined') {
+      $('status').textContent = 'config.js belum terbaca.';
+      return;
+    }
+    if (!$('tanggal').value || !$('tunai').value) {
+      $('status').textContent = 'Isi tanggal dan uang tunai dulu.';
+      return;
+    }
+    $('kirim').disabled = true;
+    $('status').textContent = 'Mengirim...';
+    const data = {tanggal: $('tanggal').value, ket: $('ket').value};
+    ['tunai','qris','gaji','bonus','pengeluaran','modal'].forEach(k => data[k] = nilai(k));
+    fetch(SCRIPT_URL, {method: 'POST', body: JSON.stringify(data)})
+      .then(r => r.json())
+      .then(res => {
+        if (!res.ok) throw new Error(res.error);
+        document.querySelectorAll('.angka').forEach(el => el.value = el.id === 'modal' ? '200.000' : '');
+        $('ket').value = '';
+        hitung();
+        $('status').textContent = 'Tersimpan. Omset ' + rp(res.omset);
+      })
+      .catch(e => $('status').textContent = 'Gagal terkirim: ' + e.message + '. Cek sheet dulu sebelum kirim ulang.')
+      .finally(() => $('kirim').disabled = false);
+  };
+</script>
+</body>
+</html>

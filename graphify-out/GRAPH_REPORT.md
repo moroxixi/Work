@@ -1,16 +1,16 @@
-# Graph Report - Work  (2026-10-07)
+# Graph Report - Work  (2026-12-30)
 
 ## Corpus Check
-- 50 files · ~90,835 words
+- 51 files · ~91,203 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 812 nodes · 1179 edges · 60 communities (51 shown, 9 thin omitted)
+- 813 nodes · 1179 edges · 61 communities (52 shown, 9 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `296c9615`
+- Built from commit: `3c09b90e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -98,7 +98,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (60 total, 9 thin omitted)
+## Communities (61 total, 9 thin omitted)
 
 ### Community 0 - "Riwayat/script.js"
 Cohesion: 0.04
@@ -293,7 +293,7 @@ Nodes (4): buildSections(), compareTitle(), fallbackKeyOf(), titleOf()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `MAO_CONFIG` connect `Check-Pesanan/script.js` to `processFotoFile`, `Pendaftaran/script.js`, `Member/script.js`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+  _High betweenness centrality (0.028) - this node is a cross-community bridge._
 - **Why does `processFotoFile()` connect `processFotoFile` to `Check-Pesanan/script.js`, `Submit/script.js`?**
   _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **Why does `processFotoFile()` connect `Pendaftaran/script.js` to `Check-Pesanan/script.js`?**

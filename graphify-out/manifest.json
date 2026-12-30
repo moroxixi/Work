@@ -378,5 +378,15 @@
     "mtime": 1791051935.7730556,
     "ast_hash": "4dd0f8dfa78927abc89e943abd7bb7f0",
     "semantic_hash": ""
+  },
+  "MAO2027/config/config.js": {
+    "mtime": 1798645086.2403884,
+    "ast_hash": "b9b8fd18fb9204fa0d4964cdbe100a7e",
+    "semantic_hash": ""
+  },
+  "MAO2027/mietime/index.html": {
+    "mtime": 1798645140.3606224,
+    "ast_hash": "f08ff9b09aa81fad352b23f72d0cafdc",
+    "semantic_hash": ""
   }
 }
