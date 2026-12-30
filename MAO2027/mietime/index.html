@@ -22,6 +22,13 @@
   button{width:100%;min-height:54px;border:0;border-radius:12px;background:var(--aksen);color:#000;font:700 17px 'Outfit',system-ui,sans-serif}
   button:disabled{opacity:.45}
   #status{text-align:center}
+  .item{display:flex;gap:8px;margin-bottom:8px}
+  .item .ket{font-weight:400;font-size:16px}
+  .item .hapus{width:50px;flex:none;background:var(--isi);color:var(--redup);border:1px solid var(--garis)}
+  .item:only-child .hapus{display:none}
+  button.tambah{min-height:44px;background:transparent;color:var(--aksen);border:1px dashed var(--garis);margin-bottom:6px}
+  input.kosong{border-color:#ff5d5d}
+  .salah{color:#ff7b7b}
 </style>
 </head>
 <body>
@@ -41,12 +48,15 @@
   <input class="angka" id="qris" inputmode="numeric" placeholder="0">
   <label for="gaji">Gaji</label>
   <input class="angka" id="gaji" inputmode="numeric" placeholder="0">
-  <label for="bonus">Bonus</label>
+  <label>Pengeluaran (tulis 0 kalau tidak ada)</label>
+  <div id="daftarPengeluaran"></div>
+  <button type="button" class="tambah" id="tambahPengeluaran">+ Tambah pengeluaran</button>
+  <div class="baris"><span>Total pengeluaran</span><span id="vKeluar">Rp 0</span></div>
+
+  <label for="bonus">Total bonus (semua orang yang kerja)</label>
+  <p class="hint" id="hintBonus"></p>
   <input class="angka" id="bonus" inputmode="numeric" placeholder="0">
-  <label for="pengeluaran">Pengeluaran</label>
-  <input class="angka" id="pengeluaran" inputmode="numeric" placeholder="0">
-  <label for="ket">Keterangan pengeluaran</label>
-  <input id="ket" placeholder="Contoh: minyak 39.000, gula 5.000">
+  <p class="hint salah" id="cekBonus"></p>
 
   <div class="hasil">
     <div class="baris total"><span>Uang disetor</span><span id="vSetor">Rp 0</span></div>
@@ -64,36 +74,77 @@
   const hariIni = () => new Date().toLocaleDateString('en-CA');
   $('tanggal').value = hariIni();
 
+  const semua = sel => [...document.querySelectorAll(sel)];
+  const angka = el => Number(el.value.replace(/\D/g, ''));
+  const jumlah = sel => semua(sel).reduce((t, el) => t + angka(el), 0);
+  // 2jt = 10rb, lalu naik 5rb tiap kelipatan 500rb
+  const bonusPerOrang = omset => omset < 2000000 ? 0 : 10000 + Math.floor((omset - 2000000) / 500000) * 5000;
+  const omsetSekarang = () => nilai('tunai') + nilai('qris') + nilai('gaji') + nilai('bonus') + jumlah('.keluar') - nilai('modal');
+
   function hitung() {
+    const omset = omsetSekarang(), per = bonusPerOrang(omset);
     $('vSetor').textContent = rp(nilai('tunai'));
-    $('vOmset').textContent = rp(nilai('tunai') + nilai('bonus') + nilai('gaji') + nilai('pengeluaran') + nilai('qris') - nilai('modal'));
+    $('vOmset').textContent = rp(omset);
+    $('vKeluar').textContent = rp(jumlah('.keluar'));
+    $('hintBonus').textContent = 'Bonus hari ini: ' + rp(per) + ' per orang.' + (per ? ' 2 orang = ' + rp(per * 2) + ', 3 orang = ' + rp(per * 3) + '.' : '');
+    const total = nilai('bonus');
+    const cocok = per ? total % per === 0 : total === 0;
+    $('cekBonus').textContent = !$('bonus').value || cocok ? '' : 'Total bonus tidak pas dengan ' + rp(per) + ' per orang. Cek lagi.';
   }
-  document.querySelectorAll('.angka').forEach(el => el.addEventListener('input', () => {
-    const d = el.value.replace(/\D/g, '');
-    el.value = d ? Number(d).toLocaleString('id-ID') : '';
+
+  function tambahBaris(daftar, isi) {
+    const el = document.createElement('div');
+    el.className = 'item';
+    el.innerHTML = isi + '<button type="button" class="hapus" aria-label="Hapus">×</button>';
+    el.querySelector('.hapus').onclick = () => { el.remove(); hitung(); };
+    $(daftar).appendChild(el);
+  }
+  const barisKeluar = () => tambahBaris('daftarPengeluaran', '<input class="angka keluar" inputmode="numeric" placeholder="0" aria-label="Jumlah pengeluaran"><input class="ket" placeholder="Untuk apa" aria-label="Keterangan">');
+  $('tambahPengeluaran').onclick = () => { barisKeluar(); hitung(); };
+  document.addEventListener('input', e => {
+    const el = e.target;
+    el.classList.remove('kosong');
+    if (el.classList.contains('angka')) {
+      const d = el.value.replace(/\D/g, '');
+      el.value = d ? Number(d).toLocaleString('id-ID') : '';
+    }
     hitung();
-  }));
+  });
+
+  function reset() {
+    semua('.angka').forEach(el => el.value = el.id === 'modal' ? '200.000' : '');
+    $('daftarPengeluaran').innerHTML = '';
+    barisKeluar();
+    hitung();
+  }
+  reset();
 
   $('kirim').onclick = () => {
     if (typeof SCRIPT_URL === 'undefined') {
       $('status').textContent = 'config.js belum terbaca.';
       return;
     }
-    if (!$('tanggal').value || !$('tunai').value) {
-      $('status').textContent = 'Isi tanggal dan uang tunai dulu.';
+    // wajib: semua angka dan tanggal; keterangan wajib kalau pengeluaran lebih dari 0
+    const wajib = [$('tanggal'), ...semua('.angka'), ...semua('.ket').filter(el => angka(el.previousElementSibling) > 0)];
+    semua('input').forEach(el => el.classList.remove('kosong'));
+    const kosong = wajib.filter(el => !el.value.trim());
+    if (kosong.length) {
+      kosong.forEach(el => el.classList.add('kosong'));
+      kosong[0].focus();
+      $('status').textContent = 'Masih ada kolom kosong. Kalau tidak ada, tulis 0.';
       return;
     }
     $('kirim').disabled = true;
     $('status').textContent = 'Mengirim...';
-    const data = {tanggal: $('tanggal').value, ket: $('ket').value};
-    ['tunai','qris','gaji','bonus','pengeluaran','modal'].forEach(k => data[k] = nilai(k));
+    const ket = semua('.keluar').filter(el => angka(el) > 0)
+      .map(el => el.nextElementSibling.value.trim() + ' ' + el.value).join(', ');
+    const data = {tanggal: $('tanggal').value, ket, pengeluaran: jumlah('.keluar')};
+    ['tunai','qris','gaji','bonus','modal'].forEach(k => data[k] = nilai(k));
     fetch(SCRIPT_URL, {method: 'POST', body: JSON.stringify(data)})
       .then(r => r.json())
       .then(res => {
         if (!res.ok) throw new Error(res.error);
-        document.querySelectorAll('.angka').forEach(el => el.value = el.id === 'modal' ? '200.000' : '');
-        $('ket').value = '';
-        hitung();
+        reset();
         $('status').textContent = 'Tersimpan. Omset ' + rp(res.omset);
       })
       .catch(e => $('status').textContent = 'Gagal terkirim: ' + e.message + '. Cek sheet dulu sebelum kirim ulang.')
