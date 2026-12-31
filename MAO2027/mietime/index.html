@@ -37,6 +37,12 @@
   #simpan,#foto,#baru{margin-top:10px}
   #baru{background:var(--isi);color:var(--teks);border:1px solid var(--garis)}
   [hidden]{display:none!important}
+  .tgl{position:relative}
+  #tglTeks{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 14px;font-weight:600;font-size:18px;word-spacing:.2em;background:var(--isi);border:1px solid var(--garis);border-radius:12px}
+  #tglTeks::after{content:'📅'}
+  #tanggal{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .tgl:focus-within #tglTeks{outline:2px solid var(--aksen)}
+  .tgl:has(.kosong) #tglTeks{border-color:#ff5d5d}
 </style>
 </head>
 <body>
@@ -44,7 +50,10 @@
   <h1>Setoran Mie Time</h1>
 
   <label for="tanggal">Tanggal</label>
-  <input type="date" id="tanggal">
+  <div class="tgl">
+    <span id="tglTeks"></span>
+    <input type="date" id="tanggal">
+  </div>
 
   <label for="modal">Uang modal</label>
   <input class="angka" id="modal" inputmode="numeric" value="200.000">
@@ -108,16 +117,25 @@
   const bonusPerOrang = omset => omset < 2000000 ? 0 : 10000 + Math.floor((omset - 2000000) / 500000) * 5000;
   const omsetSekarang = () => nilai('tunai') + nilai('qris') + nilai('gaji') + jumlah('.keluar') - nilai('modal');
 
+  // 2027-01-01 -> 1 Jan 2027
+  const tglPendek = v => {
+    const [t, b, h] = v.split('-').map(Number);
+    return h + ' ' + ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][b - 1] + ' ' + t;
+  };
+
   let data = null;
   function hitung() {
     $('laporan').hidden = true;
+    $('tglTeks').textContent = $('tanggal').value
+      ? tglPendek($('tanggal').value)
+      : 'Pilih tanggal';
     const omset = omsetSekarang(), per = bonusPerOrang(omset);
     $('vSetor').textContent = rp(nilai('tunai') - nilai('bonus'));
     $('vOmset').textContent = rp(omset);
     $('vKeluar').textContent = rp(jumlah('.keluar'));
     $('hintBonus').textContent = 'Bonus hari ini: ' + rp(per) + ' per orang.' + (per ? ' 2 orang = ' + rp(per * 2) + ', 3 orang = ' + rp(per * 3) + '.' : '');
     const total = nilai('bonus');
-    const cocok = per ? total % per === 0 : total === 0;
+    const cocok = per ? total > 0 && total % per === 0 : total === 0;
     $('cekBonus').textContent = !$('bonus').value || cocok ? '' : 'Total bonus tidak pas dengan ' + rp(per) + ' per orang. Cek lagi.';
   }
 
@@ -147,6 +165,7 @@
     hitung();
   }
   reset();
+  $('tanggal').onclick = () => $('tanggal').showPicker?.();
 
   $('kirim').onclick = () => {
     // wajib: semua angka dan tanggal; keterangan wajib kalau pengeluaran lebih dari 0
