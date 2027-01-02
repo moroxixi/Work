@@ -1,0 +1,121 @@
+{
+  "nodes": [
+    {
+      "id": "gunvire",
+      "x": 0,
+      "y": 0,
+      "title": "Mesin Produksi Cerita",
+      "body": "Baca dari kiri ke kanan, ikuti nomor 1–6.\nSasaran: anak 4–7 tahun, 350–500 kata.\nInti jagoan: mengurus tanggung jawabnya dan berbuat sesuatu, bukan cuma menyalahkan."
+    },
+    {
+      "id": "2l6ncvl",
+      "x": 0,
+      "y": 340,
+      "title": "1. Nilai (pilih satu)",
+      "body": "1. Mengurus hal yang terdekat (membereskan mainan sendiri)\n2. Berani mengaku dan memperbaiki (gelas tumpah, lalu dilap)\n3. Bertindak, bukan cuma mengeluh (mencari sandal yang hilang)\n4. Menepati janji (menyiram tanaman)\n5. Mengubah kejutan jadi kesempatan (hujan, lalu bikin perahu kertas)\n6. Menjaga orang lain (menemani adik yang takut)\n7. Bermimpi yang bermanfaat (menanam pohon untuk tetangga)"
+    },
+    {
+      "id": "z330osw",
+      "x": 0,
+      "y": 820,
+      "title": "1. Bank Ide (pilih satu tiap baris)",
+      "body": "Tokoh: anak penjual kue, kura-kura kurir, robot tukang sapu\nLatar: pasar, sawah, gang rumah\nMasalah: barang hilang, janji terlupa, hujan mendadak, adik menangis"
+    },
+    {
+      "id": "vr3flyh",
+      "x": 450,
+      "y": 340,
+      "title": "2. Alur",
+      "body": "1. Keseharian dan keinginan tokoh\n2. Masalah muncul\n3. Perasaan diakui\n4. Pilihan: diam/menyalahkan atau bertindak\n5. Percobaan pertama, belum berhasil\n6. Percobaan kedua: cara baru atau minta tolong\n7. Hasil nyata walau tidak sempurna\n8. Penutup tenang, lalu satu misi kecil untuk besok"
+    },
+    {
+      "id": "lxrcvty",
+      "x": 450,
+      "y": 820,
+      "title": "2. Rules",
+      "body": "• Satu cerita, satu nilai, satu masalah.\n• Nilai terlihat dari perbuatan, bukan ceramah.\n• Tokoh menyelesaikan sendiri, bukan lewat keajaiban.\n• Orang dewasa boleh membantu tanpa mengambil alih, kecuali ada bahaya atau anak disakiti.\n• Minta tolong dan melapor saat disakiti adalah tindakan jagoan.\n• Tanpa ejekan, ancaman, atau mempermalukan.\n• Jangan meniru dongeng terkenal atau mengulang cerita di Daftar Cerita."
+    },
+    {
+      "id": "y3cfmpy",
+      "x": 1473.1397318220045,
+      "y": 340.9871961622863,
+      "title": "4. AI Penulis",
+      "body": "Claude"
+    },
+    {
+      "id": "k22umbn",
+      "x": 1812.9881110966514,
+      "y": 556.9146956320966,
+      "title": "5. Prompt Editor",
+      "body": "Kamu editor cerita anak. Periksa dan revisi draf dongeng pengantar tidur berbahasa Indonesia untuk anak 4–7 tahun.\n\nLANGKAH 1: CEK WAJIB (jawab LULUS atau GAGAL)\n1. Nilai, tokoh, latar, masalah, keinginan, kelemahan, bekal unik, bunyi berulang, dan misi besok sesuai BAHAN dan benar-benar berperan dalam cerita.\n2. Alur lengkap: keseharian dan keinginan, masalah, perasaan diakui, pilihan, percobaan pertama gagal, percobaan kedua, hasil nyata walau tidak sempurna, penutup tenang dan misi kecil.\n3. Hanya satu nilai dan satu masalah utama.\n4. Tokoh menyelesaikan masalahnya sendiri, bukan lewat keajaiban. Orang dewasa hanya membantu, kecuali ada bahaya atau anak disakiti.\n5. Nilai terlihat dari perbuatan, tanpa ceramah.\n6. Tanpa ejekan, ancaman, atau mempermalukan.\n7. Tidak ada tindakan berbahaya yang bisa ditiru anak (main api, ke air sendirian, memanjat tinggi, ikut orang asing).\n8. Misi besok aman dan bisa dilakukan anak usia 4–7 tahun.\n9. Panjang 350–500 kata.\n10. Tidak meniru dongeng yang sudah terkenal.\n\nLANGKAH 2: SKOR 1–5\n- Logika sebab-akibat\n- Keunikan\n- Kewajaran bahasa saat dibacakan\n- Keamanan untuk anak\n- Ketenangan akhir cerita\n\nLANGKAH 3: REVISI\nPerbaiki semua yang GAGAL atau bernilai di bawah 4. Pertahankan bagian yang sudah bagus. Gunakan kalimat pendek dan kata yang dikenal anak. Setelah revisi, cek ulang sekali lagi.\n\nFORMAT JAWABAN\nA. Catatan editor: hanya poin yang GAGAL atau di bawah 4, beserta perbaikannya.\nB. Judul\nC. Cerita final, lengkap dan siap dibacakan.\n\n=== BAHAN (tempel isi file prompt/cerita-XXXX.txt) ===\n\n\n=== DRAF CERITA (tempel cerita dari AI penulis) ==="
+    },
+    {
+      "id": "vr0d6zh",
+      "x": 1800,
+      "y": 340,
+      "title": "5. AI Editor",
+      "body": "Claude"
+    },
+    {
+      "id": "daftar1",
+      "x": 2250,
+      "y": 340,
+      "title": "6. Daftar Cerita",
+      "body": "Catat setiap cerita jadi: judul, nilai, tokoh, masalah."
+    },
+    {
+      "id": "v0e5deg",
+      "x": 958.3501172733411,
+      "y": 338.5294134196788,
+      "title": "3. Skript Python",
+      "body": "Generate Kerangka cerita beserta prompt siap pakai."
+    }
+  ],
+  "edges": [
+    {
+      "id": "dk9qc06",
+      "from": "gunvire",
+      "to": "2l6ncvl"
+    },
+    {
+      "id": "tvg2yvh",
+      "from": "2l6ncvl",
+      "to": "vr3flyh"
+    },
+    {
+      "id": "q0vndux",
+      "from": "z330osw",
+      "to": "vr3flyh"
+    },
+    {
+      "id": "egciflk",
+      "from": "y3cfmpy",
+      "to": "vr0d6zh"
+    },
+    {
+      "id": "ib9vb35",
+      "from": "k22umbn",
+      "to": "vr0d6zh"
+    },
+    {
+      "id": "mdngqtv",
+      "from": "vr0d6zh",
+      "to": "daftar1"
+    },
+    {
+      "id": "rf27xqu",
+      "from": "vr3flyh",
+      "to": "v0e5deg"
+    },
+    {
+      "id": "crofkrq",
+      "from": "lxrcvty",
+      "to": "v0e5deg"
+    },
+    {
+      "id": "tir5f3g",
+      "from": "v0e5deg",
+      "to": "y3cfmpy"
+    }
+  ]
+}

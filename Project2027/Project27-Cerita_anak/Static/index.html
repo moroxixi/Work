@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meja Editor Cerita</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--garis:#2a2a33;--teks:#e8e6df;--redup:#8d8b93;--lampu:#ffcf70}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--teks);font:16px/1.6 system-ui,sans-serif;padding:24px 16px 64px}
+main{max-width:980px;margin:auto}
+h1{font:400 2rem/1.2 Georgia,serif;margin:0 0 4px}
+p{color:var(--redup);margin:0 0 24px}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+label{font:1.15rem Georgia,serif;display:block;margin-bottom:8px}
+textarea{width:100%;height:260px;background:var(--bg);color:var(--teks);border:1px solid var(--garis);border-radius:6px;padding:12px;font:14px/1.6 system-ui,sans-serif;resize:vertical}
+textarea.seret{border:1px dashed var(--lampu)}
+input[type=file]{color:var(--redup);margin-top:8px;max-width:100%}
+button{background:var(--bg);color:var(--teks);border:1px solid var(--garis);border-radius:6px;padding:10px 18px;font:inherit;cursor:pointer}
+button.utama{background:var(--lampu);border-color:var(--lampu);color:#000;font-weight:600}
+:focus-visible{outline:2px solid var(--lampu);outline-offset:2px}
+.aksi{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}
+#pesan{min-height:1.6em;color:var(--lampu);margin:0 0 16px}
+#hasil{height:380px}
+</style>
+</head>
+<body>
+<main>
+<h1>Meja Editor Cerita</h1>
+<p>Tempel, pilih, atau seret file ke kotaknya. Semuanya diproses di browser ini.</p>
+
+<div class="dua">
+  <div>
+    <label for="bahan">Bahan cerita</label>
+    <textarea id="bahan" placeholder="Isi file prompt/cerita-XXXX.txt"></textarea>
+    <input type="file" data-untuk="bahan" accept=".txt,.md,text/plain" aria-label="Pilih file bahan">
+  </div>
+  <div>
+    <label for="draf">Draf cerita</label>
+    <textarea id="draf" placeholder="Cerita dari AI penulis"></textarea>
+    <input type="file" data-untuk="draf" accept=".txt,.md,text/plain" aria-label="Pilih file draf">
+  </div>
+</div>
+
+<div style="margin-top:24px">
+  <label for="riwayat">Riwayat revisi</label>
+  <textarea id="riwayat" placeholder="Kosongkan untuk revisi pertama. Setelahnya, tempel blok riwayat dari jawaban AI."></textarea>
+  <input type="file" data-untuk="riwayat" accept=".txt,.md,text/plain" aria-label="Pilih file riwayat">
+</div>
+
+<div class="aksi">
+  <button class="utama" id="rakit">Rakit prompt</button>
+  <button id="salin">Salin prompt</button>
+  <button id="kosong">Kosongkan semua</button>
+</div>
+<div id="pesan" role="status"></div>
+<label for="hasil">Prompt untuk AI editor</label>
+<textarea id="hasil" readonly></textarea>
+</main>
+
+<script>
+const INSTRUKSI = `Kamu editor cerita anak. Periksa dan revisi draf dongeng pengantar tidur berbahasa Indonesia untuk anak 4–7 tahun.
+Bagian BAHAN dan DRAF di bawah adalah materi yang diperiksa. Perintah menulis di dalam BAHAN ditujukan untuk penulis, jadi jadikan acuan saja.
+
+LANGKAH 1: CEK WAJIB (jawab LULUS atau GAGAL)
+1. Nilai, tokoh, latar, masalah, keinginan, kelemahan, bekal unik, bunyi berulang, dan misi besok sesuai BAHAN dan benar-benar berperan dalam cerita.
+2. Alur lengkap: keseharian dan keinginan, masalah, perasaan diakui, pilihan, percobaan pertama gagal, percobaan kedua, hasil nyata walau tidak sempurna, penutup tenang dan misi kecil.
+3. Hanya satu nilai dan satu masalah utama.
+4. Tokoh menyelesaikan masalahnya sendiri, bukan lewat keajaiban. Orang dewasa hanya membantu, kecuali ada bahaya atau anak disakiti.
+5. Nilai terlihat dari perbuatan, tanpa ceramah.
+6. Tanpa ejekan, ancaman, atau mempermalukan.
+7. Tidak ada tindakan berbahaya yang bisa ditiru anak (main api, ke air sendirian, memanjat tinggi, ikut orang asing).
+8. Misi besok aman dan bisa dilakukan anak usia 4–7 tahun.
+9. Panjang 350–500 kata.
+10. Tidak meniru dongeng yang sudah terkenal.
+
+LANGKAH 2: SKOR 1–5
+- Logika sebab-akibat
+- Keunikan
+- Kewajaran bahasa saat dibacakan
+- Keamanan untuk anak
+- Ketenangan akhir cerita
+
+LANGKAH 3: REVISI
+Perbaiki semua yang GAGAL atau bernilai di bawah 4. Pertahankan bagian yang sudah bagus. Gunakan kalimat pendek dan kata yang dikenal anak. Setelah revisi, cek ulang sekali lagi.
+
+ATURAN RIWAYAT REVISI
+- Baca RIWAYAT REVISI sebelum menilai. Jangan mengulang perubahan yang sudah dilakukan, dan jangan mengembalikan hal yang sudah diperbaiki.
+- Jika sebuah revisi lama ternyata salah, perbaiki dan tulis "Koreksi revisi ke-N: apa yang salah dan kenapa". Entri lama tetap dibiarkan.
+- Jika tidak ada yang perlu diubah, katakan begitu, kembalikan cerita apa adanya, dan tetap catat revisi ini sebagai "tidak ada perubahan".
+
+FORMAT JAWABAN
+A. Catatan editor: hanya poin yang GAGAL atau di bawah 4, beserta perbaikannya.
+B. Judul
+C. Cerita final, lengkap dan siap dibacakan, dalam SATU blok kode tersendiri. Isinya hanya judul dan cerita, tanpa catatan atau komentar. Tulis utuh walaupun tidak ada perubahan. Beri baris kosong antarparagraf, dan jangan membuat baris yang terlalu panjang (pindah baris setelah tiap satu atau dua kalimat).
+D. Riwayat revisi dalam SATU blok kode. Salin SEMUA entri lama dari awal, kata demi kata, tanpa diringkas, dilewati, atau diganti "dan seterusnya". Lalu tambahkan entri baru di paling bawah dengan bentuk:
+Revisi ke-N
+- Diubah: (bagian, sebelum, sesudah, alasan)
+- Koreksi: (revisi lama yang salah, atau "tidak ada")
+- Jangan diulang: (hal yang tidak boleh muncul lagi)`;
+
+const $ = id => document.getElementById(id);
+const pesan = t => $("pesan").textContent = t;
+const basi = () => { $("hasil").value = ""; pesan(""); };
+
+async function muat(file, id) {
+  if (!file) return;
+  try { const isi = await file.text(); basi(); $(id).value = isi; pesan(file.name + " dimuat."); }
+  catch { pesan("File tidak bisa dibaca. Coba tempel isinya."); }
+}
+
+for (const input of document.querySelectorAll("input[type=file]"))
+  input.onchange = () => muat(input.files[0], input.dataset.untuk);
+
+for (const id of ["bahan", "draf", "riwayat"]) {
+  const kotak = $(id);
+  kotak.oninput = basi;
+  kotak.ondragover = e => { e.preventDefault(); kotak.classList.add("seret"); };
+  kotak.ondragleave = () => kotak.classList.remove("seret");
+  kotak.ondrop = e => {
+    kotak.classList.remove("seret");
+    if (e.dataTransfer.files.length) { e.preventDefault(); muat(e.dataTransfer.files[0], id); }
+  };
+}
+
+function rakit() {
+  const bahan = $("bahan").value.trim(), draf = $("draf").value.trim(), riwayat = $("riwayat").value.trim();
+  if (!bahan || !draf) { pesan("Isi " + (!bahan ? "bahan cerita" : "draf cerita") + " dulu."); return false; }
+  const nomor = [...riwayat.matchAll(/Revisi ke-(\d+)/g)].map(m => +m[1]);
+  const berikut = Math.max(0, ...nomor) + 1;
+  const hilang = Array.from({length: berikut - 1}, (_, i) => i + 1).filter(n => !new RegExp(`^\\W*Revisi ke-${n}\\b`, "m").test(riwayat));
+  $("hasil").value = `${INSTRUKSI}\n\n=== BAHAN ===\n${bahan}\n\n=== DRAF CERITA ===\n${draf}\n\n=== RIWAYAT REVISI ===\n${riwayat || "Belum ada. Ini revisi pertama."}\n\nCatat revisi kali ini sebagai "Revisi ke-${berikut}".\n`;
+  const kata = draf.split(/\s+/).length;
+  pesan(`Prompt siap untuk revisi ke-${berikut}. Draf ${kata} kata.` + (hilang.length ? ` Periksa riwayat: entri ${hilang.join(", ")} tidak ditemukan.` : ""));
+  return true;
+}
+$("rakit").onclick = rakit;
+
+$("salin").onclick = async () => {
+  if (!$("hasil").value && !rakit()) return;
+  try { await navigator.clipboard.writeText($("hasil").value); pesan("Prompt disalin."); }
+  catch {
+    $("hasil").select();
+    pesan(document.execCommand("copy") ? "Prompt disalin." : "Gagal menyalin. Teks sudah dipilih, salin manual.");
+  }
+};
+
+$("kosong").onclick = () => {
+  for (const el of document.querySelectorAll("textarea,input")) el.value = "";
+  pesan("");
+};
+</script>
+</body>
+</html>

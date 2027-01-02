@@ -1,0 +1,41 @@
+[
+  {
+    "nomor": 1,
+    "waktu": "2027-01-02T02:17:45",
+    "nilai": "Mengurus hal yang terdekat",
+    "tokoh": "gadis kecil pengumpul daun kering",
+    "masalah": "sampah daun menyumbat selokan depan rumah",
+    "latar": "pabrik tahu rumahan",
+    "keinginan": "ingin memberi hadiah",
+    "kelemahan": "cepat kesal",
+    "bekal": "karet gelang",
+    "bunyi": "coba lagi, coba lagi",
+    "misi": "siapkan satu barang untuk besok"
+  },
+  {
+    "nomor": 2,
+    "waktu": "2027-01-02T13:03:08",
+    "nilai": "Mengubah kejutan menjadi kesempatan",
+    "tokoh": "anak penjual kue",
+    "masalah": "listrik mati saat belajar",
+    "latar": "mushola kampung",
+    "keinginan": "ingin membuat ibunya tersenyum",
+    "kelemahan": "gampang menyerah",
+    "bekal": "seutas tali",
+    "bunyi": "satu-satu, nanti juga selesai",
+    "misi": "saat rencana berubah, cari satu permainan baru"
+  },
+  {
+    "nomor": 3,
+    "waktu": "2027-01-02T13:09:50",
+    "nilai": "Mengubah kejutan menjadi kesempatan",
+    "tokoh": "gerobak bakso",
+    "masalah": "kue bantat",
+    "latar": "kebun teh berkabut",
+    "keinginan": "ingin membuat karya sendiri",
+    "kelemahan": "suka menunda",
+    "bekal": "peluit bambu",
+    "bunyi": "tok, tok, pelan-pelan",
+    "misi": "saat rencana berubah, cari satu permainan baru"
+  }
+]

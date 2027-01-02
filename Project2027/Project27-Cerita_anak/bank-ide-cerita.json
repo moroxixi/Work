@@ -1,0 +1,327 @@
+{
+  "tokoh": {
+    "anak": [
+      "anak penjual kue",
+      "anak nelayan",
+      "anak tukang becak",
+      "anak penjaga warung",
+      "anak petani cabai",
+      "anak penjahit",
+      "anak tukang tambal ban",
+      "anak pembuat tempe",
+      "gadis kecil pengumpul daun kering",
+      "anak yang baru pindah rumah",
+      "kakak yang baru punya adik",
+      "anak pemalu yang suka menggambar",
+      "anak yang suka membongkar barang",
+      "anak berkacamata yang teliti",
+      "anak yang memakai kursi roda dan pandai merancang",
+      "anak penggembala bebek",
+      "cucu pembuat layang-layang",
+      "anak yang hobi memasak"
+    ],
+    "hewan": [
+      "kura-kura kurir",
+      "semut penjaga gudang",
+      "cicak penjaga malam",
+      "kerbau pembajak yang pelupa",
+      "anak bebek yang takut air dalam",
+      "kambing tukang kebun",
+      "kucing penjaga toko buku",
+      "burung hantu yang susah bangun",
+      "lebah pembuat roti",
+      "kepiting tukang cukur",
+      "gajah kecil pembawa air",
+      "tupai pengumpul biji",
+      "katak peramal hujan",
+      "kunang-kunang pembawa lampu",
+      "landak yang ingin memeluk",
+      "ayam jago yang suaranya serak",
+      "ikan kecil penjelajah",
+      "kelinci tukang pos",
+      "monyet pemanjat kelapa",
+      "trenggiling pemalu",
+      "anak komodo yang lembut",
+      "bekantan pendayung perahu",
+      "burung enggang penjaga pohon",
+      "anoa kecil pencari jalan"
+    ],
+    "benda_dan_mesin": [
+      "robot tukang sapu",
+      "lampu jalan yang mengantuk",
+      "sepeda tua",
+      "payung bolong",
+      "sendok kayu",
+      "becak kecil",
+      "perahu kertas",
+      "jam beker yang suka terlambat",
+      "ember bocor",
+      "sandal sebelah",
+      "drone pengantar obat",
+      "robot penyiram tanaman",
+      "krayon yang tinggal pendek",
+      "gerobak bakso",
+      "lonceng sekolah",
+      "boneka kain bertambal"
+    ],
+    "khayalan": [
+      "awan kecil yang belajar menurunkan hujan",
+      "bintang magang",
+      "raksasa yang takut berisik",
+      "peri penjaga kaus kaki",
+      "angin pengantar surat",
+      "naga mungil penghangat sup",
+      "bayangan yang ingin membantu",
+      "penjaga mimpi pemula"
+    ]
+  },
+  "latar": {
+    "rumah": [
+      "dapur saat subuh",
+      "teras rumah panggung",
+      "kamar saat listrik padam",
+      "halaman belakang",
+      "loteng penuh kardus",
+      "sumur di samping rumah",
+      "meja makan",
+      "rumah nenek",
+      "warung depan rumah",
+      "atap saat menjemur"
+    ],
+    "kampung": [
+      "pasar pagi",
+      "gang sempit",
+      "pos ronda",
+      "lapangan desa",
+      "mushola kampung",
+      "balai warga",
+      "jembatan bambu",
+      "kebun bersama",
+      "bengkel pinggir jalan",
+      "pangkalan becak",
+      "sekolah kecil",
+      "perpustakaan keliling",
+      "posyandu",
+      "pabrik tahu rumahan",
+      "pasar malam"
+    ],
+    "alam": [
+      "pematang sawah",
+      "tepi sungai",
+      "kampung nelayan",
+      "hutan bambu",
+      "kebun teh berkabut",
+      "kaki gunung",
+      "pantai saat surut",
+      "rawa berbunga teratai",
+      "kebun jagung",
+      "gua kecil yang bergema",
+      "hutan bakau",
+      "padang rumput setelah hujan"
+    ],
+    "kota_dan_perjalanan": [
+      "stasiun kereta",
+      "terminal bus",
+      "kapal penyeberangan",
+      "rumah susun",
+      "taman kota",
+      "toko roti",
+      "kantor pos",
+      "puskesmas",
+      "museum kecil",
+      "antrean panjang"
+    ],
+    "khayalan": [
+      "kota di atas awan",
+      "desa di dalam pohon besar",
+      "pasar dasar laut",
+      "negeri di bawah tempat tidur",
+      "pulau yang berpindah-pindah",
+      "stasiun di bulan",
+      "kota semut",
+      "toko penjual suara"
+    ]
+  },
+  "masalah_per_nilai": {
+    "Mengurus hal yang terdekat": [
+      "mainan berserakan sampai ada yang hampir tersandung",
+      "tanaman sendiri mulai layu",
+      "tempat minum ayam kosong",
+      "sepatu basah belum dijemur",
+      "tas belum disiapkan untuk besok",
+      "buku pinjaman terlipat",
+      "kandang kotor dan bau",
+      "piring menumpuk saat ibu lelah",
+      "rantai sepeda berkarat",
+      "sampah daun menyumbat selokan depan rumah"
+    ],
+    "Berani mengaku dan memperbaiki": [
+      "gelas pecah tersenggol",
+      "kue pesanan tergigit",
+      "cat tumpah di lantai",
+      "bunga tetangga patah",
+      "mainan teman rusak",
+      "salah memberi uang kembalian",
+      "surat terkirim ke rumah yang salah",
+      "terlanjur berkata kasar",
+      "adonan tertukar garam dan gula",
+      "pintu kandang lupa ditutup"
+    ],
+    "Bertindak, bukan cuma mengeluh": [
+      "jalan ke sekolah becek",
+      "tidak ada teman bermain",
+      "atap bocor menetes",
+      "antrean jadi kacau",
+      "sandal hilang sebelah",
+      "dagangan belum ada pembeli",
+      "lampu gang mati",
+      "permainan membosankan",
+      "rak buku roboh",
+      "angin menerbangkan jemuran"
+    ],
+    "Menepati janji": [
+      "janji menyiram tanaman saat ingin bermain",
+      "janji mengembalikan payung saat hujan",
+      "janji datang latihan saat mengantuk",
+      "janji membantu padahal ada tontonan seru",
+      "janji menjaga rahasia kejutan",
+      "janji mengantar pesanan yang ternyata jauh",
+      "janji memberi makan kucing",
+      "janji menunggu teman yang lambat",
+      "janji yang terlupa dan baru teringat sore hari",
+      "dua janji jatuh di waktu yang sama"
+    ],
+    "Mengubah kejutan menjadi kesempatan": [
+      "hujan membatalkan main bola",
+      "listrik mati saat belajar",
+      "kue bantat",
+      "jalan biasa ditutup",
+      "teman tidak jadi datang",
+      "kertas gambar kena tumpahan",
+      "panen terlalu banyak",
+      "layang-layang robek",
+      "mendapat tugas yang tidak diinginkan",
+      "pindah tempat duduk di kelas"
+    ],
+    "Menjaga orang lain": [
+      "adik menangis karena gelap",
+      "teman diejek",
+      "anak baru makan sendirian",
+      "kakek kesulitan menyeberang",
+      "tetangga sakit butuh sup",
+      "teman jatuh dan lututnya lecet",
+      "anak kecil terpisah di pasar",
+      "teman diam karena ada yang menyakitinya",
+      "hewan kecil terjebak di ember",
+      "teman tidak kebagian giliran"
+    ],
+    "Bermimpi yang bermanfaat": [
+      "kampung panas karena kurang pohon",
+      "anak-anak tidak punya tempat membaca",
+      "air bersih jauh diambil",
+      "nenek-nenek sulit membawa belanjaan",
+      "sungai penuh sampah",
+      "jalan gelap di malam hari",
+      "banyak makanan terbuang",
+      "teman tunanetra ingin ikut bermain",
+      "petani sulit mengusir hama tanpa melukai",
+      "tetangga kesepian"
+    ]
+  },
+  "keinginan": [
+    "ingin memberi hadiah",
+    "ingin ikut lomba",
+    "ingin dipercaya",
+    "ingin punya teman",
+    "ingin menyelesaikan tugas pertamanya",
+    "ingin membuat ibunya tersenyum",
+    "ingin melihat sesuatu yang belum pernah dilihat",
+    "ingin bisa seperti kakaknya",
+    "ingin tidur nyenyak",
+    "ingin kebunnya berbunga",
+    "ingin mengantar sesuatu tepat waktu",
+    "ingin membuat karya sendiri",
+    "ingin mengumpulkan tabungan",
+    "ingin membantu acara kampung",
+    "ingin mengajarkan sesuatu",
+    "ingin menemukan jalan pulang"
+  ],
+  "kelemahan_kecil": [
+    "terburu-buru",
+    "pelupa",
+    "pemalu",
+    "gampang menyerah",
+    "tidak sabar menunggu",
+    "ingin selalu menang",
+    "takut gelap",
+    "takut salah",
+    "suka menunda",
+    "malu bertanya",
+    "mudah teralihkan",
+    "ingin mengerjakan semua sendiri",
+    "cepat kesal",
+    "suka membandingkan diri"
+  ],
+  "bekal_unik": [
+    "seutas tali",
+    "kaleng bekas",
+    "peluit bambu",
+    "buku catatan kecil",
+    "senter redup",
+    "kain perca",
+    "karet gelang",
+    "kapur tulis",
+    "keranjang anyaman",
+    "cermin retak di tepi yang sudah dibalut",
+    "sekantong biji",
+    "topi lebar",
+    "pandai mendengar",
+    "hafal jalan",
+    "pandai menghitung",
+    "sabar mengamati"
+  ],
+  "bunyi_berulang": [
+    "tik, tik, tik",
+    "kriet, kriet",
+    "cipak, cipuk",
+    "wusss",
+    "tok, tok, pelan-pelan",
+    "satu-satu, nanti juga selesai",
+    "coba lagi, coba lagi",
+    "krincing",
+    "sret, sret",
+    "dug, dug, dug",
+    "plung",
+    "hap, sedikit lagi"
+  ],
+  "misi_besok": {
+    "Mengurus hal yang terdekat": [
+      "rapikan satu sudut mainan",
+      "siapkan satu barang untuk besok"
+    ],
+    "Berani mengaku dan memperbaiki": [
+      "ceritakan satu hal jujur",
+      "bantu perbaiki satu hal kecil"
+    ],
+    "Bertindak, bukan cuma mengeluh": [
+      "saat ingin mengeluh, sebutkan satu hal yang bisa dicoba",
+      "bereskan satu gangguan kecil di rumah"
+    ],
+    "Menepati janji": [
+      "buat satu janji kecil dan lakukan",
+      "ingatkan diri dengan gambar"
+    ],
+    "Mengubah kejutan menjadi kesempatan": [
+      "saat rencana berubah, cari satu permainan baru",
+      "pakai satu barang bekas jadi mainan"
+    ],
+    "Menjaga orang lain": [
+      "tanyakan kabar satu orang",
+      "ajak satu teman ikut bermain"
+    ],
+    "Bermimpi yang bermanfaat": [
+      "gambar satu ide untuk membantu kampung",
+      "tanam atau siram satu tanaman"
+    ]
+  }
+}

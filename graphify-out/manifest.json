@@ -398,5 +398,135 @@
     "mtime": 1798749307.3855343,
     "ast_hash": "6e6313de66964cce120029f6bbff2a83",
     "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/bank-ide-cerita.json": {
+    "mtime": 1798830826.4088612,
+    "ast_hash": "ca05d8fc8e5b9c4e41ad05481e73c793",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/generate_cerita.py": {
+    "mtime": 1798830747.485526,
+    "ast_hash": "36e910def1e1d9fda054598ad4a3a5ed",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/peta-2027-01-02.json": {
+    "mtime": 1798831559.318877,
+    "ast_hash": "d267d9dcb489a57276a4e2f38c423f0c",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/riwayat.json": {
+    "mtime": 1798870190.8526487,
+    "ast_hash": "2601242ca85303bdb3ac4aa6f9391c80",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/Static/index.html": {
+    "mtime": 1798834004.9714375,
+    "ast_hash": "9fdb66052f1f80ea674fc977eda7635f",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/Ilustrasi/index.html": {
+    "mtime": 1798871478.6026196,
+    "ast_hash": "9fffca58da6e4ad586939315f1c3f927",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/cerita-0001.txt": {
+    "mtime": 1798888263.3877807,
+    "ast_hash": "9eb3c15190bf6ea596cbb446de09524a",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/cerita-0002.txt": {
+    "mtime": 1798888864.4440284,
+    "ast_hash": "70a468f0fceb49f25ef1d15fe4438450",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/cerita-0003.txt": {
+    "mtime": 1798889415.5964785,
+    "ast_hash": "78be2d02872d573abfec6b67382c19f9",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/index.html": {
+    "mtime": 1798889784.8205242,
+    "ast_hash": "25be9f39582c494f83aa2c212d16756f",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/readme.md": {
+    "mtime": 1798887665.5235262,
+    "ast_hash": "9d477b316d791195b674a6ce8d5ada69",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/cerita-0001.txt": {
+    "mtime": 1798831065.2572498,
+    "ast_hash": "d8486869bbd0235d5afcde8bbeaa0391",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/cerita-0002.txt": {
+    "mtime": 1798869788.979109,
+    "ast_hash": "b97c4e7c7df4c33f50b5d8518ed5a7e5",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/cerita-0003.txt": {
+    "mtime": 1798870190.8524919,
+    "ast_hash": "6ee9e85f802eba91dca8f002703c0fd0",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/readme.md": {
+    "mtime": 1798831018.383877,
+    "ast_hash": "507d696060edbf96c084ba36a07a4bc8",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/Ilustrasi/Cerita-0001/0.jpeg": {
+    "mtime": 1798884100.8358166,
+    "ast_hash": "e1b367467d4cdd5ff4492f1676b37f8d",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/Ilustrasi/Cerita-0001/1.jpeg": {
+    "mtime": 1798884105.6358168,
+    "ast_hash": "05e756f130a0cd97be77387bdf68b0e7",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/Ilustrasi/Cerita-0001/2.jpeg": {
+    "mtime": 1798884109.9991503,
+    "ast_hash": "5f88786e2c330721f3849bc20ef56d17",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/Ilustrasi/Cerita-0001/3.jpeg": {
+    "mtime": 1798884113.9691503,
+    "ast_hash": "9da1570c84b0d2d4869517edc1856c09",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/Ilustrasi/Cerita-0001/4.jpeg": {
+    "mtime": 1798884117.8924837,
+    "ast_hash": "c7c876f7e264dab1a2a097bfb254251e",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/Ilustrasi/Cerita-0001/5.jpeg": {
+    "mtime": 1798884122.1191504,
+    "ast_hash": "c91a6f72665d5e83e4b271dded21b562",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/Ilustrasi/Cerita-0001/6.jpeg": {
+    "mtime": 1798884127.892484,
+    "ast_hash": "1d8c266a93e08cd81c4db9d2a2c56c6b",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/Ilustrasi/Cerita-0001/7.jpeg": {
+    "mtime": 1798884131.482484,
+    "ast_hash": "bfc8c2306742207f2dae1db48451548f",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/Ilustrasi/Cerita-0001/8.jpeg": {
+    "mtime": 1798884135.4758174,
+    "ast_hash": "c6099bf392189a30bc91c7557b3501b0",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/Ilustrasi/Cerita-0001/9.jpeg": {
+    "mtime": 1798884145.1024842,
+    "ast_hash": "b69b0e23a56643dc883a277b7d538065",
+    "semantic_hash": ""
+  },
+  "Project2027/Project27-Cerita_anak/prompt/Final/Ilustrasi/Cerita-0001/99.jpeg": {
+    "mtime": 1798884148.1524844,
+    "ast_hash": "914c1f48bfe2b70efb4d0791cb4750cd",
+    "semantic_hash": ""
   }
 }

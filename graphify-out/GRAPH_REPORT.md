@@ -1,16 +1,16 @@
-# Graph Report - Work  (2026-12-30)
+# Graph Report - Work  (2027-01-02)
 
 ## Corpus Check
-- 52 files · ~93,410 words
+- 58 files · ~395,038 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 823 nodes · 1196 edges · 62 communities (53 shown, 9 thin omitted)
+- 834 nodes · 1212 edges · 65 communities (55 shown, 10 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `05f901a9`
+- Built from commit: `3ef86cd2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -71,6 +71,8 @@
 - Wonton/format-angka.js
 - sections.js
 - wonton/format-angka.js
+- generate_cerita.py
+- Final/readme.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `json_()` - 21 edges
@@ -99,7 +101,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (62 total, 9 thin omitted)
+## Communities (65 total, 10 thin omitted)
 
 ### Community 0 - "Riwayat/script.js"
 Cohesion: 0.04
@@ -289,22 +291,26 @@ Nodes (4): buildSections(), compareTitle(), fallbackKeyOf(), titleOf()
 Cohesion: 0.38
 Nodes (9): attach(), caretAfterDigits(), countDigits(), formatDigits(), formatElement(), getValue(), normalizeDigits(), parseDisplay() (+1 more)
 
+### Community 62 - "generate_cerita.py"
+Cohesion: 0.54
+Nodes (7): baca_json(), baca_riwayat(), generate(), main(), Semua pasangan tokoh + masalah yang belum pernah dipakai., simpan_riwayat(), sisa_pasangan()
+
 ## Knowledge Gaps
-- **332 isolated node(s):** `all`, `menuBtn`, `drawer`, `overlay`, `drawerClose` (+327 more)
+- **333 isolated node(s):** `all`, `menuBtn`, `drawer`, `overlay`, `drawerClose` (+328 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `MAO_CONFIG` connect `Check-Pesanan/script.js` to `processFotoFile`, `Pendaftaran/script.js`, `Member/script.js`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Why does `processFotoFile()` connect `processFotoFile` to `Check-Pesanan/script.js`, `Submit/script.js`?**
   _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Why does `processFotoFile()` connect `Pendaftaran/script.js` to `Check-Pesanan/script.js`?**
-  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **What connects `all`, `menuBtn`, `drawer` to the rest of the system?**
-  _332 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _333 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Riwayat/script.js` be split into smaller, more focused modules?**
   _Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected._
 - **Should `Pencatatan-Buku-Kas/script.js` be split into smaller, more focused modules?**

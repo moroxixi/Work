@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Ilustrasi Dongeng</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#131313;--line:#262626;--text:#e8e8e8;--mute:#929292;--o:#c98a55;--t:#5ea8a0;--b:#6f93c4;--p:#9a83bd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px 14px 60px}
+h1{font-size:1.4rem;margin:0 0 4px}
+p{margin:0;color:var(--mute)}
+section,details{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:8px;padding:14px;margin-top:14px}
+summary{cursor:pointer;font-weight:600}
+label{display:block;margin:12px 0 4px;color:var(--mute)}
+textarea{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px;font:13px/1.5 ui-monospace,monospace;resize:vertical}
+button{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--t);background:#14211f}
+#nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+#nums .sheet{grid-column:1/-1}
+#copy{width:100%;margin-top:10px;border-color:var(--o);font-weight:600}
+#info{min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+<h1>Prompt ilustrasi dongeng</h1>
+<p>Pilih ilustrasi, lalu salin prompt lengkapnya.</p>
+
+<section style="--c:var(--t)">
+<div id="nums"></div>
+<p id="info" aria-live="polite"></p>
+<textarea id="out" rows="14" aria-label="Prompt siap salin"></textarea>
+<button id="copy">Salin prompt</button>
+</section>
+
+<details style="--c:var(--p)">
+<summary>Paste atau ubah bahan cerita</summary>
+<label for="fixed">Blok tetap</label>
+<textarea id="fixed" rows="8">STYLE: soft watercolor children's picture book illustration, warm gentle colors, thin brown outlines, simple background, vertical 9:16, empty space at the bottom for subtitles, no text, no watermark.
+
+SARI: 6-year-old Indonesian girl, round face, warm tan skin, big dark brown eyes, small nose, short black bob with straight bangs, one red hair clip on the left side, mustard yellow short-sleeved t-shirt with one chest pocket, navy blue knee-length shorts, brown sandals, small child proportions.
+
+AYAH: Indonesian man, 35, slim, short black hair, thin mustache, light blue t-shirt, brown long trousers, white towel on his shoulder.
+
+IBU: Indonesian woman, 32, black hair in a low bun, sage green house dress, orange apron.
+
+PLACE: small Indonesian alley, a simple house that is also a tofu workshop, cream walls, teal wooden door, narrow shallow gutter in front, a guava tree nearby.
+
+SACK: beige woven sack. RAKE: five thin twigs tied at the base with a red rubber band, tips spread like fingers.</textarea>
+<label for="sheet">Lembar karakter</label>
+<textarea id="sheet" rows="4">Character reference sheet of SARI, AYAH, and IBU: full body, front view, side view, and 4 expressions for SARI (happy, surprised, sulking, calm), plain white background.</textarea>
+<label for="scenes">Ilustrasi (awali tiap adegan dengan nomor, misalnya "1. ")</label>
+<textarea id="scenes" rows="14">1. Wide shot, morning. SARI in front of the tofu house putting dry leaves into her SACK, light steam from the house, several rubber bands peeking from her chest pocket.
+2. Late afternoon. SARI squatting, happily holding up one beautiful orange-green leaf, SACK beside her filled with leaves.
+3. Close-up, late afternoon. SARI walking forward dragging the SACK beside the gutter, the sack snagged on a sharp stone, a tear at its bottom, leaves spilling out, SARI not noticing.
+4. Night, heavy rain, the alley and house with warm window light, leaves floating into the gutter. No people.
+5. Morning after rain. SARI standing at the teal door, surprised, gutter clogged with wet leaves, water overflowing to the doorstep.
+6. SARI pouting with arms crossed, holding the torn SACK. AYAH crouching beside her with a broom, gentle smile.
+7. SARI wearing green rubber gloves and red rubber boots (replacing sandals), frowning, lifting wet leaves with one single twig, a leaf falling with a splash. AYAH standing right beside her.
+8. SARI in green gloves and red boots, smiling with focus, scooping wet leaves with the RAKE into a bucket, water starting to flow, AYAH beside her.
+9. SARI with slightly muddy clothes, clean hands, giving one beautiful leaf to IBU at the doorway, IBU smiling warmly, clear wet ground.
+10. Night, cozy bedroom. SARI in plain light-blue pajamas, same face and hair without the clip, sleeping under a blanket, a clean pair of socks placed next to folded clothes.</textarea>
+<button id="reset">Kembalikan bawaan</button>
+</details>
+</main>
+<script>
+const $=id=>document.getElementById(id), KEY='dongeng-prompt', ids=['fixed','sheet','scenes'];
+const when=['0:05–0:25 · gang kecil','0:25–0:45 · memilih daun','0:00–0:05 dan 0:45–1:00 · pembuka dan “Krek!”','1:00–1:08 · hujan malam','1:08–1:30 · selokan meluap','1:30–1:55 · Ayah datang','1:55–2:15 · “Plung!”','2:15–2:45 · garu ranting','2:45–3:05 · daun untuk Ibu','3:05–selesai · tidur dan misi'];
+let sel=0;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)ids.forEach(i=>$(i).value=s[i]??$(i).value)}catch(e){}
+
+function parse(){
+  const list=[];let cur;
+  for(const line of $('scenes').value.split('\n')){
+    const m=line.match(/^\s*(\d+)[.)]\s+(.*)/);
+    if(m){cur={n:+m[1],text:m[2]};list.push(cur)}
+    else if(cur&&line.trim()&&!line.startsWith('```'))cur.text+=' '+line.trim();
+  }
+  return list;
+}
+function render(){
+  const list=parse();
+  $('nums').replaceChildren();
+  const add=(label,val,cls)=>{
+    const b=document.createElement('button');
+    b.textContent=label;b.className=cls||'';
+    b.setAttribute('aria-pressed',sel===val);
+    b.onclick=()=>{sel=val;render()};
+    $('nums').append(b);
+  };
+  add('Lembar karakter (buat pertama)',0,'sheet');
+  list.forEach(s=>add(s.n,s.n));
+  const s=list.find(x=>x.n===sel);
+  if(sel&&!s)sel=0;
+  const body=s?'SCENE: '+s.text+'\n\nKeep exactly the same face, hair, and outfit as the attached character reference, unless the scene says otherwise.':$('sheet').value.trim();
+  $('out').value=$('fixed').value.trim()+'\n\n'+body;
+  $('info').textContent=s?(when[sel-1]||'Ilustrasi '+sel):'Simpan hasilnya sebagai referensi untuk semua adegan.';
+  $('copy').textContent='Salin prompt';
+}
+ids.forEach(i=>$(i).oninput=()=>{
+  try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(ids.map(k=>[k,$(k).value]))))}catch(e){}
+  render();
+});
+$('copy').onclick=async()=>{
+  let ok=true;
+  try{await navigator.clipboard.writeText($('out').value)}
+  catch(e){$('out').select();ok=document.execCommand('copy')}
+  $('copy').textContent=ok?'Tersalin':'Gagal menyalin, salin manual';
+};
+$('reset').onclick=()=>{
+  ids.forEach(i=>$(i).value=$(i).defaultValue);
+  try{localStorage.removeItem(KEY)}catch(e){}
+  render();
+};
+render();
+</script>
+</body>
+</html>

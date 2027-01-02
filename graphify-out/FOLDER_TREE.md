@@ -1,4 +1,4 @@
-# Folder Tree (80 files tracked)
+# Folder Tree (106 files tracked)
 
 > Auto-generated dari manifest.json — jangan edit manual. Regenerate: gen-folder-tree.py <path-manifest.json>
 
@@ -86,6 +86,39 @@
 │   ├── playwright.config.js
 │   ├── script.js
 │   └── shared-utils.js
+├── Project2027/
+│   └── Project27-Cerita_anak/
+│       ├── Static/
+│       │   └── index.html
+│       ├── prompt/
+│       │   ├── Final/
+│       │   │   ├── Ilustrasi/
+│       │   │   │   ├── Cerita-0001/
+│       │   │   │   │   ├── 0.jpeg
+│       │   │   │   │   ├── 1.jpeg
+│       │   │   │   │   ├── 2.jpeg
+│       │   │   │   │   ├── 3.jpeg
+│       │   │   │   │   ├── 4.jpeg
+│       │   │   │   │   ├── 5.jpeg
+│       │   │   │   │   ├── 6.jpeg
+│       │   │   │   │   ├── 7.jpeg
+│       │   │   │   │   ├── 8.jpeg
+│       │   │   │   │   ├── 9.jpeg
+│       │   │   │   │   └── 99.jpeg
+│       │   │   │   └── index.html
+│       │   │   ├── cerita-0001.txt
+│       │   │   ├── cerita-0002.txt
+│       │   │   ├── cerita-0003.txt
+│       │   │   ├── index.html
+│       │   │   └── readme.md
+│       │   ├── cerita-0001.txt
+│       │   ├── cerita-0002.txt
+│       │   └── cerita-0003.txt
+│       ├── bank-ide-cerita.json
+│       ├── generate_cerita.py
+│       ├── peta-2027-01-02.json
+│       ├── readme.md
+│       └── riwayat.json
 ├── Reminder/
 │   ├── index.html
 │   └── script.js

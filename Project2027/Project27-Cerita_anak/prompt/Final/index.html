@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cerita sebelum tidur</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; --bg:#000; --teks:#d9cbb0; --judul:#ffcf7a; --redup:#635a4a; --ukuran:26px; }
+  body { margin:0; background:var(--bg); color:var(--teks); font:400 var(--ukuran)/1.75 Literata, Georgia, serif; }
+  main { max-width:30em; margin:0 auto; padding:42vh 24px 55vh; }
+  main > * { margin:0 0 1.2em; white-space:pre-line; opacity:.3; transition:opacity .45s; }
+  main > .aktif { opacity:1; }
+  h1 { font-size:1.6em; font-weight:600; line-height:1.3; color:var(--judul); }
+  nav, footer { position:fixed; left:0; right:0; display:flex; gap:8px; justify-content:center; align-items:center; background:var(--bg); font-size:14px; color:var(--redup); }
+  nav { top:0; padding:10px; flex-wrap:wrap; }
+  footer { bottom:0; padding:10px; text-align:center; }
+  button, label { font:inherit; font-size:14px; background:none; color:var(--redup); border:1px solid #221e17; border-radius:20px; padding:5px 14px; cursor:pointer; }
+  button:hover, button:focus-visible, label:hover, label:focus-within { color:var(--judul); border-color:var(--judul); }
+  button[aria-current="true"] { color:var(--judul); border-color:#5a4a2c; }
+  input { position:absolute; opacity:0; width:1px; height:1px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<nav id="daftar" aria-label="Daftar cerita"></nav>
+<main id="isi"><p class="aktif">Memuat cerita…</p></main>
+<footer>
+  <span>↑ ↓ paragraf, ← → ganti cerita, + − ukuran huruf, F layar penuh</span>
+  <label id="pilih" hidden>Pilih folder cerita<input id="folder" type="file" webkitdirectory></label>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const isi = $('isi'), daftar = $('daftar');
+const urut = (a, b) => a.nama.localeCompare(b.nama, 'id', { numeric: true });
+let cerita = [], nomor = 0, aktif = 0, target = 0, posisi = 0, anim = null, waktu = 0;
+
+// ---------- memuat file ----------
+// Isi hanya kalau pakai domain sendiri atau Pages tidak dari root branch utama
+const REPO = '';    // contoh: 'namakamu/nama-repo'
+const AWALAN = '';  // contoh: 'docs/' kalau Pages diambil dari folder docs
+const CABANG = '';  // contoh: 'gh-pages'
+
+async function daftarFile() {
+  const host = location.hostname;
+  const diGitHub = host.endsWith('.github.io');
+
+  if (!diGitHub && !REPO) {   // server lokal: baca daftar folder
+    const res = await fetch('./', { cache: 'no-store' });
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    return [...doc.querySelectorAll('a')].map(a => a.getAttribute('href'))
+      .filter(h => h && /^[^/]+\.txt$/i.test(h)).map(decodeURIComponent);
+  }
+
+  // GitHub Pages: daftar file diambil dari GitHub API
+  const bagian = decodeURIComponent(location.pathname).split('/').slice(1, -1);
+  const pemilik = host.split('.')[0];
+  let repo = REPO;
+  if (!repo) repo = pemilik + '/' + (bagian.shift() || host);
+  else if (diGitHub && bagian[0] === repo.split('/')[1]) bagian.shift();
+  const folder = (AWALAN + bagian.join('/')).split('/').filter(Boolean).map(encodeURIComponent).join('/');
+  const url = `https://api.github.com/repos/${repo}/contents/${folder}` + (CABANG ? `?ref=${CABANG}` : '');
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('GitHub menjawab ' + res.status);
+  return (await res.json()).filter(f => f.type === 'file' && /\.txt$/i.test(f.name)).map(f => f.name);
+}
+
+async function muatDariServer() {
+  const nama = await daftarFile();
+  return Promise.all(nama.map(async n => {
+    const res = await fetch('./' + encodeURIComponent(n), { cache: 'no-cache' });
+    if (!res.ok) throw new Error(n + ' belum bisa dibuka (' + res.status + ')');
+    return { nama: n, teks: await res.text() };
+  }));
+}
+
+$('folder').addEventListener('change', async e => {
+  // hanya file txt langsung di folder itu, subfolder dilewati
+  const files = [...e.target.files].filter(f =>
+    /\.txt$/i.test(f.name) && f.webkitRelativePath.split('/').length === 2);
+  mulai(await Promise.all(files.map(async f => ({ nama: f.name, teks: await f.text() }))));
+  e.target.blur();
+});
+
+function mulai(data) {
+  cerita = data.sort(urut);
+  daftar.replaceChildren();
+  if (!cerita.length) return pesan('Tidak ada file .txt di folder ini. Pilih folder lain.');
+  cerita.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.textContent = c.teks.trim().split('\n')[0] || c.nama;
+    b.onclick = () => { buka(i); b.blur(); };
+    daftar.append(b);
+  });
+  let terakhir = '';
+  try { terakhir = localStorage.getItem('cerita') || ''; } catch {}
+  buka(Math.max(0, cerita.findIndex(c => c.nama === terakhir)));
+}
+
+function pesan(t) {
+  const p = document.createElement('p');
+  p.className = 'aktif'; p.textContent = t;
+  isi.replaceChildren(p);
+  $('pilih').hidden = false;
+}
+
+function buka(i) {
+  nomor = i;
+  const blok = cerita[i].teks.replace(/\r/g, '').trim().split(/\n\s*\n/);
+  // baris pertama = judul
+  const [judul, ...sisa] = blok[0].split('\n');
+  const semua = [judul, sisa.join('\n'), ...blok.slice(1)].filter(Boolean);
+  isi.replaceChildren(...semua.map((t, n) => {
+    const el = document.createElement(n ? 'p' : 'h1');
+    el.textContent = t;
+    el.onclick = () => ke(n);
+    return el;
+  }));
+  [...daftar.children].forEach((b, n) => b.setAttribute('aria-current', n === i));
+  try { localStorage.setItem('cerita', cerita[i].nama); } catch {}
+  berhenti();
+  scrollTo(0, 0);
+  aktif = 0; tandai(0);
+  ke(0);
+}
+
+// ---------- scroll halus ----------
+function tandai(n) {
+  aktif = n;
+  [...isi.children].forEach((el, i) => el.classList.toggle('aktif', i === n));
+}
+
+function ke(n) {
+  const el = isi.children[Math.max(0, Math.min(n, isi.children.length - 1))];
+  if (!el) return;
+  tandai([...isi.children].indexOf(el));
+  const maks = document.documentElement.scrollHeight - innerHeight;
+  target = Math.max(0, Math.min(maks, el.offsetTop + el.offsetHeight / 2 - innerHeight / 2));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return scrollTo(0, target);
+  if (!anim) { posisi = scrollY; waktu = performance.now(); anim = requestAnimationFrame(gerak); }
+}
+
+function gerak(t) {
+  const dt = Math.max(0, Math.min(50, t - waktu)); waktu = t;
+  posisi += (target - posisi) * (1 - Math.exp(-dt / 140));   // angka 140: makin besar makin pelan
+  if (Math.abs(target - posisi) < .5) { scrollTo(0, target); anim = null; return; }
+  scrollTo(0, posisi);
+  anim = requestAnimationFrame(gerak);
+}
+
+function berhenti() { cancelAnimationFrame(anim); anim = null; manual = false; }
+
+// scroll pakai mouse / sentuh tetap bisa
+let manual = false;
+for (const ev of ['wheel', 'touchstart']) addEventListener(ev, () => { berhenti(); manual = true; }, { passive: true });
+addEventListener('scroll', () => {
+  if (!manual) return;
+  const tengah = innerHeight / 2;
+  const jarak = [...isi.children].map(el => {
+    const r = el.getBoundingClientRect();
+    return Math.abs(r.top + r.height / 2 - tengah);
+  });
+  tandai(jarak.indexOf(Math.min(...jarak)));
+}, { passive: true });
+
+// ---------- keyboard ----------
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key;
+  if (k === ' ' && e.target.closest('button')) return;
+  if (k === 'f' || k === 'F') {
+    document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    return;
+  }
+  if (!cerita.length) return;
+  if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', ' '].includes(k)) { e.preventDefault(); manual = false; }
+  if (k === 'ArrowDown' || k === ' ') ke(aktif + 1);
+  else if (k === 'ArrowUp') ke(aktif - 1);
+  else if (k === 'ArrowRight' && nomor < cerita.length - 1) buka(nomor + 1);
+  else if (k === 'ArrowLeft' && nomor > 0) buka(nomor - 1);
+  else if (['+', '=', '-'].includes(k)) {
+    const s = document.documentElement.style;
+    const px = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--ukuran'));
+    s.setProperty('--ukuran', Math.max(18, Math.min(44, px + (k === '-' ? -2 : 2))) + 'px');
+    ke(aktif);
+  }
+});
+
+muatDariServer()
+  .then(d => d.length ? mulai(d) : pesan('Pilih folder tempat file cerita .txt disimpan.'))
+  .catch(e => pesan('Cerita belum bisa dimuat: ' + e.message + '. Coba muat ulang, atau pilih folder cerita.'));
+</script>
+</body>
+</html>
